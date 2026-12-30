@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#0d1322"/>
+  <rect x="52" y="54" width="136" height="28" rx="14" fill="#182238" stroke="#a78bfa" stroke-opacity="0.45"/>
+  <text x="120" y="73" text-anchor="middle" fill="#a78bfa" font-family="ui-monospace,monospace" font-size="12" font-weight="700">WIKI HUB</text>
+  <text x="52" y="128" fill="#fff" font-family="system-ui,sans-serif" font-size="32" font-weight="800">知识库 · 概念与协议手册</text>
+  <g font-family="system-ui,sans-serif">
+    <rect x="52" y="168" width="336" height="104" rx="16" fill="#131b2c" stroke="#22d3ee" stroke-opacity="0.5"/>
+    <text x="80" y="212" fill="#22d3ee" font-size="19" font-weight="800">01 基础概念</text><text x="80" y="242" fill="#9fb0c9" font-size="14">机场 / 节点 / 订阅 / 倍率</text>
+    <rect x="412" y="168" width="336" height="104" rx="16" fill="#131b2c" stroke="#a78bfa" stroke-opacity="0.5"/>
+    <text x="440" y="212" fill="#a78bfa" font-size="19" font-weight="800">02 协议与线路</text><text x="440" y="242" fill="#9fb0c9" font-size="14">SS / Trojan / VLESS / Hy2</text>
+    <rect x="52" y="290" width="336" height="104" rx="16" fill="#131b2c" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="80" y="334" fill="#34d399" font-size="19" font-weight="800">03 客户端与规则</text><text x="80" y="364" fill="#9fb0c9" font-size="14">Mihomo / 策略组 / TUN</text>
+    <rect x="412" y="290" width="336" height="104" rx="16" fill="#131b2c" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="440" y="334" fill="#fbbf24" font-size="19" font-weight="800">04 排错与安全</text><text x="440" y="364" fill="#9fb0c9" font-size="14">DNS / 超时排查 / 隐私</text>
+  </g>
+</svg>

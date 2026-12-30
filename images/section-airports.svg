@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs><linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs>
+  <rect width="800" height="450" fill="#0d1322"/>
+  <circle cx="160" cy="360" r="180" fill="#a78bfa" opacity="0.09"/>
+  <rect x="52" y="54" width="136" height="28" rx="14" fill="#182238" stroke="#a78bfa" stroke-opacity="0.45"/>
+  <text x="120" y="73" text-anchor="middle" fill="#a78bfa" font-family="ui-monospace,monospace" font-size="12" font-weight="700">AIRPORTS</text>
+  <text x="52" y="128" fill="#fff" font-family="system-ui,sans-serif" font-size="32" font-weight="800">机场推荐 · 参数对比档案</text>
+  <rect x="52" y="176" width="218" height="206" rx="16" fill="#131b2c" stroke="#2c3e60" stroke-width="1.5"/>
+  <rect x="291" y="162" width="218" height="234" rx="16" fill="#182238" stroke="url(#l)" stroke-width="2.5"/>
+  <rect x="530" y="176" width="218" height="206" rx="16" fill="#131b2c" stroke="#2c3e60" stroke-width="1.5"/>
+  <rect x="315" y="190" width="110" height="22" rx="11" fill="url(#l)"/>
+  <rect x="315" y="232" width="170" height="12" rx="6" fill="#33486e"/>
+  <rect x="315" y="258" width="140" height="12" rx="6" fill="#23314d"/>
+  <rect x="315" y="284" width="160" height="12" rx="6" fill="#23314d"/>
+  <rect x="315" y="330" width="170" height="34" rx="17" fill="url(#l)" opacity="0.28"/>
+</svg>

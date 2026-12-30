@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs><linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs>
+  <rect width="800" height="450" fill="#0d1322"/>
+  <rect x="52" y="54" width="136" height="28" rx="14" fill="#182238" stroke="#34d399" stroke-opacity="0.45"/>
+  <text x="120" y="73" text-anchor="middle" fill="#34d399" font-family="ui-monospace,monospace" font-size="12" font-weight="700">REVIEWS</text>
+  <text x="52" y="128" fill="#fff" font-family="system-ui,sans-serif" font-size="32" font-weight="800">机场测评 · 体验快照与优缺点</text>
+  <rect x="52" y="166" width="696" height="226" rx="18" fill="#131b2c" stroke="#2c3e60" stroke-width="1.5"/>
+  <g stroke="#22304a" stroke-width="1"><line x1="92" y1="220" x2="708" y2="220"/><line x1="92" y1="274" x2="708" y2="274"/><line x1="92" y1="328" x2="708" y2="328"/></g>
+  <polyline fill="none" stroke="url(#l)" stroke-width="4" stroke-linecap="round" points="96,314 195,274 295,286 395,222 495,238 595,192 702,208"/>
+  <polyline fill="none" stroke="#34d399" stroke-width="2.5" stroke-dasharray="6 6" points="96,348 195,326 295,332 395,288 495,302 595,270 702,276"/>
+</svg>

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>macOS、iOS 与 Android 导入 Clash 节点订阅通用教程 | ClashPro</title>
+  <meta name="description" content="梳理 macOS、iOS 与 Android 常见客户端在导入机场订阅、切换分流模式、后台保活与多设备同步时的通用要点。" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="ClashPro 编辑部" />
+  <meta name="theme-color" content="#090d14" />
+  <link rel="canonical" href="https://clashpro.blog/tutorials/clash-mobile-setup-guide.html" />
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <meta property="og:site_name" content="ClashPro" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="macOS、iOS 与 Android 导入 Clash 节点订阅通用教程 | ClashPro" />
+  <meta property="og:description" content="梳理 macOS、iOS 与 Android 常见客户端在导入机场订阅、切换分流模式、后台保活与多设备同步时的通用要点。" />
+  <meta property="og:url" content="https://clashpro.blog/tutorials/clash-mobile-setup-guide.html" />
+  <meta property="og:image" content="https://clashpro.blog/images/section-tutorials.svg" />
+  <meta property="og:image:alt" content="多平台移动端与桌面端订阅同步示意" />
+  <meta property="article:published_time" content="2026-12-11" />
+  <meta property="article:modified_time" content="2026-12-27" />
+  <meta property="article:section" content="使用教程" />
+  <meta property="article:tag" content="使用教程" />
+  <meta property="article:tag" content="macOS" />
+  <meta property="article:tag" content="iOS" />
+  <meta property="article:tag" content="Android" />
+  <meta property="article:tag" content="订阅导入" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="macOS、iOS 与 Android 导入 Clash 节点订阅通用教程 | ClashPro" />
+  <meta name="twitter:description" content="梳理 macOS、iOS 与 Android 常见客户端在导入机场订阅、切换分流模式、后台保活与多设备同步时的通用要点。" />
+  <meta name="twitter:image" content="https://clashpro.blog/images/section-tutorials.svg" />
+  <meta name="twitter:image:alt" content="多平台移动端与桌面端订阅同步示意" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://clashpro.blog/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://clashpro.blog/tutorials/index.html"},{"@type":"ListItem","position":3,"name":"手机端与 macOS 导入节点订阅的通用步骤与注意事项"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"macOS、iOS 与 Android 导入 Clash 节点订阅通用教程","description":"梳理 macOS、iOS 与 Android 常见客户端在导入机场订阅、切换分流模式、后台保活与多设备同步时的通用要点。","url":"https://clashpro.blog/tutorials/clash-mobile-setup-guide.html","image":["https://clashpro.blog/images/section-tutorials.svg"],"datePublished":"2026-12-11","dateModified":"2026-12-27","inLanguage":"zh-CN","author":{"@type":"Organization","name":"ClashPro 编辑部","url":"https://clashpro.blog/about.html"},"publisher":{"@type":"Organization","name":"ClashPro","url":"https://clashpro.blog/"},"articleSection":"使用教程","keywords":"使用教程, macOS, iOS, Android, 订阅导入"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"手机端与 macOS 导入节点订阅的通用步骤与注意事项","description":"梳理 macOS、iOS 与 Android 常见客户端在导入机场订阅、切换分流模式、后台保活与多设备同步时的通用要点。","inLanguage":"zh-CN","step":[{"@type":"HowToStep","position":1,"name":"确认客户端与内核兼容性","text":"根据设备系统选择持续维护、支持当前订阅协议（如 SS、Trojan、VLESS 或 Hysteria2）的客户端。"},{"@type":"HowToStep","position":2,"name":"导入并命名配置文件","text":"粘贴订阅地址导入后，建议按「服务名-更新日期」备注，方便多条订阅并行管理与识别过期配置。"},{"@type":"HowToStep","position":3,"name":"启用规则分流并合理分组","text":"选择规则模式而非长期全局模式，并在主力策略组中选定延迟与稳定度均衡的节点。"},{"@type":"HowToStep","position":4,"name":"检查系统后台与省电策略","text":"在 Android 上为客户端开启必要的后台保活白名单；在 iOS 与 macOS 上确认已授予本地 VPN/系统扩展权限。"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <header class="pill-header">
+    <div class="pill-bar">
+      <a class="brand-pill" href="../index.html" aria-label="ClashPro 首页">
+        <img src="../images/favicon.svg" alt="ClashPro 标志" width="28" height="28" />
+        <span>ClashPro</span>
+      </a>
+      <nav class="pill-nav" aria-label="主导航">
+        <a class="pill-link" href="../index.html">首页</a>
+        <a class="pill-link" href="../nodes/index.html">节点推荐</a>
+        <a class="pill-link" href="../airports/index.html">机场推荐</a>
+        <a class="pill-link" href="../rankings/index.html">排行</a>
+        <a class="pill-link" href="../reviews/index.html">测评</a>
+        <a class="pill-link" href="../wiki/index.html">知识库</a>
+        <a class="pill-link" href="../tutorials/index.html" aria-current="page">教程</a>
+        <a class="pill-link" href="../blog/index.html">博客</a>
+      </nav>
+      <div class="pill-actions">
+        <button type="button" class="pill-contact-btn" id="contact-open-btn" data-prefix="../" aria-haspopup="dialog" aria-expanded="false" aria-controls="contact-modal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-10 6L2 7"></path>
+          </svg>
+          <span>联络我们</span>
+        </button>
+        <a class="pill-icon-btn" href="../search.html" aria-label="站内搜索">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <span>搜索</span>
+        </a>
+        <button type="button" class="pill-icon-btn pill-menu-btn" id="sheet-open-btn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-sheet">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-sheet" id="mobile-sheet" hidden>
+    <div class="mobile-sheet-panel">
+      <nav aria-label="移动端主导航">
+        <ul class="mobile-sheet-grid">
+          <li><a class="mobile-sheet-link" href="../index.html">首页</a></li>
+          <li><a class="mobile-sheet-link" href="../nodes/index.html">节点推荐</a></li>
+          <li><a class="mobile-sheet-link" href="../airports/index.html">机场推荐</a></li>
+          <li><a class="mobile-sheet-link" href="../rankings/index.html">排行</a></li>
+          <li><a class="mobile-sheet-link" href="../reviews/index.html">测评</a></li>
+          <li><a class="mobile-sheet-link" href="../wiki/index.html">知识库</a></li>
+          <li><a class="mobile-sheet-link" href="../tutorials/index.html" aria-current="page">教程</a></li>
+          <li><a class="mobile-sheet-link" href="../blog/index.html">博客</a></li>
+        </ul>
+        <div class="mobile-sheet-foot">
+          <a href="../search.html">站内搜索</a>
+          <a href="../about.html">关于我们</a>
+          <a href="../contact.html">联系我们</a>
+          <a href="../privacy.html">隐私说明</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <main id="main-content">
+    <div class="shell-w">
+        <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">首页</a></li>
+        <li><a href="index.html">使用教程</a></li>
+        <li><span aria-current="page">手机端与 macOS 导入节点订阅的通用步骤与注意事项</span></li>
+      </ol>
+    </nav>
+        <div class="article-layout">
+          <article class="article-sheet">
+            <header class="article-header">
+              <div class="card-meta-top">
+                <a href="index.html" class="badge badge-section">使用教程</a>
+                <span class="badge badge-cat">多平台教程</span>
+              </div>
+              <h1>手机端与 macOS 导入节点订阅的通用步骤与注意事项</h1>
+              <p class="article-summary">梳理 macOS、iOS 与 Android 常见客户端在导入机场订阅、切换分流模式、后台保活与多设备同步时的通用要点。</p>
+              <div class="article-meta">
+                <span>作者：ClashPro 编辑部</span>
+                <span>发布：<time datetime="2026-12-11">2026-12-11</time></span>
+                <span>更新：<time datetime="2026-12-27">2026-12-27</time></span>
+                <span>约 1 分钟阅读</span>
+              </div>
+            </header>
+            <figure class="article-figure">
+              <img src="../images/section-tutorials.svg" alt="多平台移动端与桌面端订阅同步示意" width="800" height="450" loading="eager" fetchpriority="high" />
+              
+            </figure>
+            
+    <div class="spec-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 18px;">
+      <div class="spec-item"><span class="spec-label">适用平台</span><span class="spec-value">全平台</span></div>
+      <div class="spec-item"><span class="spec-label">操作难度</span><span class="spec-value">入门</span></div>
+      <div class="spec-item"><span class="spec-label">预计耗时</span><span class="spec-value">12 分钟</span></div>
+    </div>
+    <div class="info-box" style="margin-bottom:20px;"><h3>开始前准备</h3><ul style="margin:0;padding-left:1.3em;color:var(--text-secondary);font-size:0.92rem;"><li>已确认套餐允许的 simultanous/在线设备数量</li><li>准备对应系统的受信任客户端</li></ul></div>
+    <section aria-labelledby="tutorial-steps-heading" style="margin-bottom:24px;"><h2 id="tutorial-steps-heading" style="font-size:1.3rem;margin-bottom:12px;">操作步骤</h2><ol class="steps-list"><li><div><h3>确认客户端与内核兼容性</h3><p>根据设备系统选择持续维护、支持当前订阅协议（如 SS、Trojan、VLESS 或 Hysteria2）的客户端。</p></div></li><li><div><h3>导入并命名配置文件</h3><p>粘贴订阅地址导入后，建议按「服务名-更新日期」备注，方便多条订阅并行管理与识别过期配置。</p></div></li><li><div><h3>启用规则分流并合理分组</h3><p>选择规则模式而非长期全局模式，并在主力策略组中选定延迟与稳定度均衡的节点。</p></div></li><li><div><h3>检查系统后台与省电策略</h3><p>在 Android 上为客户端开启必要的后台保活白名单；在 iOS 与 macOS 上确认已授予本地 VPN/系统扩展权限。</p></div></li></ol></section>
+            <div class="prose">
+              <p>多设备用户常常需要在电脑和手机上同时使用同一家服务的订阅。不同系统的权限模型与后台管理策略略有差异，下面汇总通用要点。</p>
+<h2 id="各平台配置重点">各平台配置重点</h2>
+<table>
+<thead><tr><th>平台</th><th>常见关注点</th><th>实用建议</th></tr></thead>
+<tbody><tr><td><strong>macOS</strong></td><td>代理权限与命令行工具分流</td><td>如终端也需要走规则，可按需配置终端环境变量或启用 TUN</td></tr><tr><td><strong>iOS</strong></td><td>地区商店下载与扩展权限</td><td>首次连接需允许添加 VPN 配置，切换 Wi-Fi/蜂窝时观察重连速度</td></tr><tr><td><strong>Android</strong></td><td>厂商省电杀后台</td><td>将客户端加入电池优化白名单，避免锁屏后断连</td></tr></tbody>
+</table>
+<h2 id="多设备同时在线注意事项">多设备同时在线注意事项</h2>
+<ul><li>留意服务商的<strong>设备数限制</strong>，家庭路由器、手机、平板、电脑同时连接可能很快触顶。</li><li>避免将同一份订阅频繁分享给他人，这不仅可能导致账号风控，还会拉低自身可用带宽。</li></ul>
+<h2 id="关联页面">关联页面</h2>
+<ul><li>电脑端详细步骤：<a href="../tutorials/clash-verge-rev-windows-setup.html">Windows Clash Verge Rev 导入订阅教程</a></li><li>常见节点选择：<a href="../nodes/hk-jp-sg-us-guide.html">机场节点地区怎么选</a></li></ul>
+            </div>
+            
+            <div class="related-block">
+              <div class="tag-list" aria-label="文章标签">
+                <span style="font-size:0.84rem;color:var(--text-muted);align-self:center;">标签：</span>
+                <a class="tag-chip" href="../search.html?q=%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B">#使用教程</a>
+                <a class="tag-chip" href="../search.html?q=macOS">#macOS</a>
+                <a class="tag-chip" href="../search.html?q=iOS">#iOS</a>
+                <a class="tag-chip" href="../search.html?q=Android">#Android</a>
+                <a class="tag-chip" href="../search.html?q=%E8%AE%A2%E9%98%85%E5%AF%BC%E5%85%A5">#订阅导入</a>
+              </div>
+            </div>
+            <section class="related-block" aria-labelledby="related-heading">
+              <h2 id="related-heading">相关阅读</h2>
+              <div class="grid-2">
+                <article class="card">
+      
+      <div class="card-body">
+        <div class="card-meta-top">
+          <a href="../tutorials/index.html" class="badge badge-section">使用教程</a>
+          <span class="badge badge-cat">桌面端教程</span>
+        </div>
+        <h3 class="card-title"><a href="../tutorials/clash-verge-rev-windows-setup.html">Windows 上使用 Clash Verge Rev 导入订阅与配置分流教程</a></h3>
+        <p class="card-desc">面向零基础 Windows 用户的分步配置教程，涵盖客户端获取原则、Clash/Mihomo 订阅导入、规则模式设置、测速选节点与退出清理方法。</p>
+        <div class="card-footer">
+          <time datetime="2026-12-28">更新于 2026-12-28</time>
+          <span>2 分钟阅读</span>
+        </div>
+      </div>
+    </article>
+                <article class="card">
+      
+      <div class="card-body">
+        <div class="card-meta-top">
+          <a href="../airports/index.html" class="badge badge-section">机场推荐</a>
+          <span class="badge badge-cat">均衡中转</span>
+        </div>
+        <h3 class="card-title"><a href="../airports/invisible.html">隐形人 — 价格、流量与线路档案</a></h3>
+        <p class="card-desc">ClashPro 机场档案示例：演示如何以结构化字段集中记录起步月付、流量包、中转线路、协议支持、服务状态与核验日期，便于持续更新。</p>
+        <div class="card-footer">
+          <time datetime="2026-12-29">更新于 2026-12-29</time>
+          <span>2 分钟阅读</span>
+        </div>
+      </div>
+    </article>
+                <article class="card">
+      
+      <div class="card-body">
+        <div class="card-meta-top">
+          <a href="../reviews/index.html" class="badge badge-section">机场测评</a>
+          <span class="badge badge-cat">机场测评</span>
+        </div>
+        <h3 class="card-title"><a href="../reviews/invisible-review.html">隐形人评测：套餐透明度、晚高峰记录与适用人群</a></h3>
+        <p class="card-desc">演示一篇规范的机场测评应包含哪些内容：套餐快照、测试环境说明、晚高峰体验记录模板、优缺点清单与不适合人群。</p>
+        <div class="card-footer">
+          <time datetime="2026-12-29">更新于 2026-12-29</time>
+          <span>2 分钟阅读</span>
+        </div>
+      </div>
+    </article>
+                <article class="card">
+      
+      <div class="card-body">
+        <div class="card-meta-top">
+          <a href="../blog/index.html" class="badge badge-section">博客文章</a>
+          <span class="badge badge-cat">选购指南</span>
+        </div>
+        <h3 class="card-title"><a href="../blog/how-to-choose-clash-and-nodes.html">新手如何理性看待 clash推荐与节点推荐？五个实用判断维度</a></h3>
+        <p class="card-desc">面对网上众多的机场推荐榜单与推广链接，教普通读者用五个客观维度判断信息可信度，避免仅凭低价或单一测速图做出决定。</p>
+        <div class="card-footer">
+          <time datetime="2026-12-29">更新于 2026-12-29</time>
+          <span>2 分钟阅读</span>
+        </div>
+      </div>
+    </article>
+              </div>
+            </section>
+          
+            <nav class="article-pager" aria-label="上一篇与下一篇文章">
+              <div class="article-pager-head">
+                <span>使用教程 · 第 2 / 2 篇</span>
+                <a href="index.html">返回使用教程列表 ↑</a>
+              </div>
+              <div class="article-pager-grid">
+                <a class="pager-card prev" href="clash-verge-rev-windows-setup.html" rel="prev">
+                  <span class="pager-label">← 上一篇</span>
+                  <span class="pager-title">Windows Clash Verge Rev 导入订阅与分流教程</span>
+                </a>
+                <a class="pager-card next" href="clash-verge-rev-windows-setup.html" rel="next">
+                  <span class="pager-label">下一篇 →</span>
+                  <span class="pager-title">Windows Clash Verge Rev 导入订阅与分流教程</span>
+                </a>
+              </div>
+              <div style="margin-top:10px;text-align:right;font-size:0.84rem;">
+                <a href="../rankings/index.html">选型：15 家机场排行总表 →</a>
+              </div>
+            </nav>
+            <section class="hub-strip" aria-label="站内核心入口推荐">
+              <div class="hub-strip-title">继续浏览 / 核心推荐内链</div>
+              <div class="hub-strip-links">
+                <a href="../rankings/index.html">机场排行（15 家）</a>
+                <a href="../airports/breezenet.html">微风网络 Breezenet</a>
+                <a href="../airports/twilight.html">暮光网络</a>
+                <a href="../airports/flycat.html">飞猫云</a>
+                <a href="../nodes/hk-jp-sg-us-guide.html">地区节点选择</a>
+                <a href="../tutorials/clash-verge-rev-windows-setup.html">Windows 配置教程</a>
+                <a href="../wiki/what-is-airport-and-node.html">零基础概念手册</a>
+                <a href="../blog/how-to-choose-clash-and-nodes.html">选购避坑指南</a>
+              </div>
+            </section>
+          </article>
+          <aside class="sidebar">
+            <div class="side-sticky" style="display:grid;gap:18px;">
+              <nav class="widget" aria-label="本文目录">
+                <h2>本文目录</h2>
+                <ul class="toc-list">
+                  <li class=""><a href="#各平台配置重点">各平台配置重点</a></li>
+                  <li class=""><a href="#多设备同时在线注意事项">多设备同时在线注意事项</a></li>
+                  <li class=""><a href="#关联页面">关联页面</a></li>
+                </ul>
+              </nav>
+              <div class="widget">
+                <h2>快速导航</h2>
+                <ul class="sidebar-links">
+                  <li><a href="../nodes/index.html">节点推荐</a><span style="font-size:0.78rem;color:var(--text-muted);">→</span></li>
+                  <li><a href="../airports/index.html">机场推荐</a><span style="font-size:0.78rem;color:var(--text-muted);">→</span></li>
+                  <li><a href="../rankings/index.html">机场排行</a><span style="font-size:0.78rem;color:var(--text-muted);">→</span></li>
+                  <li><a href="../reviews/index.html">机场测评</a><span style="font-size:0.78rem;color:var(--text-muted);">→</span></li>
+                  <li><a href="../wiki/index.html">知识库</a><span style="font-size:0.78rem;color:var(--text-muted);">→</span></li>
+                  <li><a href="../tutorials/index.html">使用教程</a><span style="font-size:0.78rem;color:var(--text-muted);">→</span></li>
+                  <li><a href="../blog/index.html">博客文章</a><span style="font-size:0.78rem;color:var(--text-muted);">→</span></li>
+                </ul>
+              </div>
+              <div class="widget">
+                <h2>查找内容</h2>
+                <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:12px;">
+                  搜索节点地区、机场名称、客户端教程或协议名词。
+                </p>
+                <a class="btn btn-secondary btn-sm" style="width:100%;" href="../search.html">前往站内搜索</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell-w">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:#f4f7fc;font-size:1rem;">ClashPro · clashpro.blog</strong>
+          <p style="margin:8px 0 0;max-width:44ch;">围绕机场节点与 clash推荐与节点推荐 主题，整理服务档案、排行对比、测评记录、知识库与多平台配置教程。请遵守所在地法律法规。</p>
+        </div>
+        <div>
+          <h3>内容栏目</h3>
+          <ul>
+            <li><a href="../nodes/index.html">节点推荐</a></li>
+            <li><a href="../airports/index.html">机场推荐</a></li>
+            <li><a href="../rankings/index.html">机场排行</a></li>
+            <li><a href="../reviews/index.html">机场测评</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>学习与站点</h3>
+          <ul>
+            <li><a href="../wiki/index.html">知识库</a></li>
+            <li><a href="../tutorials/index.html">使用教程</a></li>
+            <li><a href="../blog/index.html">博客文章</a></li>
+            <li><a href="../about.html">关于</a> · <a href="../contact.html">联系</a> · <a href="../privacy.html">隐私</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ClashPro (clashpro.blog) · Pure HTML / Native CSS</span>
+        <span><a href="../sitemap.xml">sitemap.xml</a> · <a href="../robots.txt">robots.txt</a> · <a href="../llms.txt">llms.txt</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/main.js" defer></script>
+  
+</body>
+</html>

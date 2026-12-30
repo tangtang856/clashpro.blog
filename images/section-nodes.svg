@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs><linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs>
+  <rect width="800" height="450" fill="#0d1322"/>
+  <circle cx="650" cy="110" r="180" fill="#22d3ee" opacity="0.08"/>
+  <rect x="52" y="54" width="136" height="28" rx="14" fill="#182238" stroke="#22d3ee" stroke-opacity="0.4"/>
+  <text x="120" y="73" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace,monospace" font-size="12" font-weight="700">NODES GUIDE</text>
+  <text x="52" y="128" fill="#fff" font-family="system-ui,sans-serif" font-size="32" font-weight="800">节点推荐 · 地区与线路搭配</text>
+  <g font-family="system-ui,sans-serif">
+    <rect x="52" y="176" width="162" height="196" rx="16" fill="#131b2c" stroke="url(#l)" stroke-width="2"/>
+    <text x="74" y="218" fill="#22d3ee" font-family="ui-monospace,monospace" font-size="16" font-weight="800">HK / TW</text>
+    <text x="74" y="256" fill="#fff" font-size="18" font-weight="700">低延迟日常</text>
+    <rect x="230" y="176" width="162" height="196" rx="16" fill="#131b2c" stroke="#2c3e60" stroke-width="1.5"/>
+    <text x="252" y="218" fill="#a78bfa" font-family="ui-monospace,monospace" font-size="16" font-weight="800">JP</text>
+    <text x="252" y="256" fill="#fff" font-size="18" font-weight="700">均衡主力</text>
+    <rect x="408" y="176" width="162" height="196" rx="16" fill="#131b2c" stroke="#2c3e60" stroke-width="1.5"/>
+    <text x="430" y="218" fill="#34d399" font-family="ui-monospace,monospace" font-size="16" font-weight="800">SG</text>
+    <text x="430" y="256" fill="#fff" font-size="18" font-weight="700">云端协作</text>
+    <rect x="586" y="176" width="162" height="196" rx="16" fill="#131b2c" stroke="#2c3e60" stroke-width="1.5"/>
+    <text x="608" y="218" fill="#fbbf24" font-family="ui-monospace,monospace" font-size="16" font-weight="800">US</text>
+    <text x="608" y="256" fill="#fff" font-size="18" font-weight="700">跨区大带宽</text>
+  </g>
+</svg>

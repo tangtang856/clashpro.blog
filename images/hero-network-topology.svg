@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="ClashPro 动态节点与智能路由分流示意">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="900" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#141a32"/>
+    </linearGradient>
+    <linearGradient id="line-grad" x1="210" y1="0" x2="690" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="line-amber" x1="210" y1="0" x2="690" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="dest-fill" x1="690" y1="138" x2="840" y2="282" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.22"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="dot-glow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Reusable routes for animateMotion packets -->
+    <path id="p-top-1" d="M212 210 C305 210, 315 110, 410 110"/>
+    <path id="p-top-2" d="M550 110 C620 110, 628 172, 690 172"/>
+    <path id="p-mid-1" d="M212 210 L410 210"/>
+    <path id="p-mid-2" d="M550 210 L690 210"/>
+    <path id="p-bot-1" d="M212 210 C305 210, 315 310, 410 310"/>
+    <path id="p-bot-2" d="M550 310 C620 310, 628 248, 690 248"/>
+
+    <style>
+      .flow-dash {
+        stroke-dasharray: 8 10;
+        animation: dashMove 1.6s linear infinite;
+      }
+      .flow-dash.slow {
+        animation-duration: 2.3s;
+      }
+      .flow-dash.mid {
+        animation-duration: 1.9s;
+      }
+      .ping {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pingPulse 2.2s ease-out infinite;
+      }
+      .ping.d2 { animation-delay: 0.7s; }
+      .ping.d3 { animation-delay: 1.4s; }
+      .card-breathe {
+        animation: breathe 3.4s ease-in-out infinite;
+      }
+      .card-breathe.alt {
+        animation-delay: 1.7s;
+      }
+      .grid-scan {
+        animation: scanY 7s linear infinite;
+      }
+      @keyframes dashMove {
+        from { stroke-dashoffset: 36; }
+        to   { stroke-dashoffset: 0; }
+      }
+      @keyframes pingPulse {
+        0%   { transform: scale(1); opacity: 0.9; }
+        75%  { transform: scale(2.8); opacity: 0; }
+        100% { transform: scale(2.8); opacity: 0; }
+      }
+      @keyframes breathe {
+        0%, 100% { stroke-opacity: 0.72; }
+        50%      { stroke-opacity: 1; }
+      }
+      @keyframes scanY {
+        0%   { transform: translateY(-40px); opacity: 0; }
+        15%  { opacity: 0.35; }
+        85%  { opacity: 0.35; }
+        100% { transform: translateY(440px); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-dash, .ping, .card-breathe, .grid-scan {
+          animation: none !important;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Background & grid -->
+  <rect width="900" height="420" fill="url(#bg)"/>
+  <circle cx="480" cy="210" r="245" fill="url(#glow)">
+    <animate attributeName="r" values="225;265;225" dur="5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.75;1;0.75" dur="5s" repeatCount="indefinite"/>
+  </circle>
+  <g stroke="#1e2a44" stroke-width="1">
+    <path d="M0 84h900M0 168h900M0 252h900M0 336h900"/>
+    <path d="M150 0v420M300 0v420M450 0v420M600 0v420M750 0v420"/>
+  </g>
+  <!-- Subtle ambient scan beam -->
+  <rect class="grid-scan" x="0" y="0" width="900" height="2" fill="#22d3ee" opacity="0.2"/>
+
+  <!-- Base tracks (solid dim curves so structure is always crisp) -->
+  <g fill="none" stroke="#263554" stroke-width="2.5">
+    <use href="#p-top-1"/><use href="#p-top-2"/>
+    <use href="#p-mid-1"/><use href="#p-mid-2"/>
+    <use href="#p-bot-1"/><use href="#p-bot-2"/>
+  </g>
+
+  <!-- Animated glowing dashed streams (userSpaceOnUse gradient fixes flat horizontal line!) -->
+  <g fill="none" stroke-width="2.5" stroke-linecap="round">
+    <use href="#p-top-1" stroke="url(#line-grad)" class="flow-dash"/>
+    <use href="#p-top-2" stroke="url(#line-grad)" class="flow-dash"/>
+    <use href="#p-mid-1" stroke="url(#line-grad)" class="flow-dash mid"/>
+    <use href="#p-mid-2" stroke="url(#line-grad)" class="flow-dash mid"/>
+    <use href="#p-bot-1" stroke="url(#line-amber)" class="flow-dash slow"/>
+    <use href="#p-bot-2" stroke="url(#line-amber)" class="flow-dash slow"/>
+  </g>
+
+  <!-- Traveling light packets -->
+  <g filter="url(#dot-glow)">
+    <circle r="4" fill="#22d3ee">
+      <animateMotion dur="2.1s" repeatCount="indefinite" rotate="auto"><mpath href="#p-top-1"/></animateMotion>
+    </circle>
+    <circle r="4" fill="#a78bfa">
+      <animateMotion dur="2.1s" begin="1.05s" repeatCount="indefinite"><mpath href="#p-top-2"/></animateMotion>
+    </circle>
+    <circle r="4.5" fill="#67e8f9">
+      <animateMotion dur="1.7s" repeatCount="indefinite"><mpath href="#p-mid-1"/></animateMotion>
+    </circle>
+    <circle r="4.5" fill="#818cf8">
+      <animateMotion dur="1.7s" begin="0.85s" repeatCount="indefinite"><mpath href="#p-mid-2"/></animateMotion>
+    </circle>
+    <circle r="4" fill="#fbbf24">
+      <animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#p-bot-1"/></animateMotion>
+    </circle>
+    <circle r="4" fill="#fbbf24">
+      <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite"><mpath href="#p-bot-2"/></animateMotion>
+    </circle>
+  </g>
+
+  <!-- Source Node: Clash / Mihomo -->
+  <rect class="card-breathe" x="62" y="158" width="150" height="104" rx="18" fill="#131c30" stroke="#22d3ee" stroke-width="2"/>
+  <circle class="ping" cx="84" cy="178" r="3.5" fill="#34d399"/>
+  <circle cx="84" cy="178" r="3.5" fill="#34d399"/>
+  <text x="137" y="206" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="16" font-weight="800">Clash / Mihomo</text>
+  <text x="137" y="230" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace,monospace" font-size="11.5" font-weight="600">RULE ENGINE</text>
+
+  <!-- Middle Hub Nodes -->
+  <g font-family="system-ui,sans-serif">
+    <!-- HK · TW -->
+    <rect x="410" y="78" width="140" height="64" rx="14" fill="#131c30" stroke="#33486e" stroke-width="1.5"/>
+    <circle class="ping" cx="426" cy="96" r="3" fill="#22d3ee"/>
+    <circle cx="426" cy="96" r="3" fill="#22d3ee"/>
+    <text x="480" y="106" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">HK · TW</text>
+    <text x="480" y="126" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace,monospace" font-size="10.5">LOW LATENCY</text>
+
+    <!-- JP · SG -->
+    <rect class="card-breathe alt" x="410" y="178" width="140" height="64" rx="14" fill="#182238" stroke="url(#line-grad)" stroke-width="2"/>
+    <circle class="ping d2" cx="426" cy="196" r="3" fill="#34d399"/>
+    <circle cx="426" cy="196" r="3" fill="#34d399"/>
+    <text x="480" y="206" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">JP · SG</text>
+    <text x="480" y="226" text-anchor="middle" fill="#a78bfa" font-family="ui-monospace,monospace" font-size="10.5">BALANCED HUB</text>
+
+    <!-- US · EU -->
+    <rect x="410" y="278" width="140" height="64" rx="14" fill="#131c30" stroke="#33486e" stroke-width="1.5"/>
+    <circle class="ping d3" cx="426" cy="296" r="3" fill="#fbbf24"/>
+    <circle cx="426" cy="296" r="3" fill="#fbbf24"/>
+    <text x="480" y="306" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">US · EU</text>
+    <text x="480" y="326" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace,monospace" font-size="10.5">WIDE BANDWIDTH</text>
+  </g>
+
+  <!-- Destination Node -->
+  <rect class="card-breathe alt" x="690" y="138" width="150" height="144" rx="18" fill="url(#dest-fill)" stroke="url(#line-grad)" stroke-width="2"/>
+  <circle class="ping d2" cx="712" cy="160" r="3.5" fill="#22d3ee"/>
+  <circle cx="712" cy="160" r="3.5" fill="#22d3ee"/>
+  <text x="765" y="198" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="800">中转 / 专线</text>
+  <text x="765" y="224" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace,monospace" font-size="12" font-weight="700">BGP · IEPL</text>
+  <text x="765" y="250" text-anchor="middle" fill="#cbd5e1" font-size="12">按场景智能分流</text>
+</svg>

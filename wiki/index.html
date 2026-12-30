@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>知识库 — Clash 与机场节点基础概念手册 | ClashPro</title>
+  <meta name="description" content="从零理解机场节点、代理协议、Clash 分流规则、TUN 模式、直连中转专线区别及常见术语，快速建立清晰认知。" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="ClashPro 编辑部" />
+  <meta name="theme-color" content="#090d14" />
+  <link rel="canonical" href="https://clashpro.blog/wiki/index.html" />
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <meta property="og:site_name" content="ClashPro" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="知识库 — Clash 与机场节点基础概念手册 | ClashPro" />
+  <meta property="og:description" content="从零理解机场节点、代理协议、Clash 分流规则、TUN 模式、直连中转专线区别及常见术语，快速建立清晰认知。" />
+  <meta property="og:url" content="https://clashpro.blog/wiki/index.html" />
+  <meta property="og:image" content="https://clashpro.blog/images/section-wiki.svg" />
+  <meta property="og:image:alt" content="知识库栏目封面图：模块化概念目录与协议层级示意" />
+  
+  
+  
+  
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="知识库 — Clash 与机场节点基础概念手册 | ClashPro" />
+  <meta name="twitter:description" content="从零理解机场节点、代理协议、Clash 分流规则、TUN 模式、直连中转专线区别及常见术语，快速建立清晰认知。" />
+  <meta name="twitter:image" content="https://clashpro.blog/images/section-wiki.svg" />
+  <meta name="twitter:image:alt" content="知识库栏目封面图：模块化概念目录与协议层级示意" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"知识库 — Clash 与机场节点基础概念手册","description":"从零理解机场节点、代理协议、Clash 分流规则、TUN 模式、直连中转专线区别及常见术语，快速建立清晰认知。","url":"https://clashpro.blog/wiki/index.html"}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <header class="pill-header">
+    <div class="pill-bar">
+      <a class="brand-pill" href="../index.html" aria-label="ClashPro 首页">
+        <img src="../images/favicon.svg" alt="ClashPro 标志" width="28" height="28" />
+        <span>ClashPro</span>
+      </a>
+      <nav class="pill-nav" aria-label="主导航">
+        <a class="pill-link" href="../index.html">首页</a>
+        <a class="pill-link" href="../nodes/index.html">节点推荐</a>
+        <a class="pill-link" href="../airports/index.html">机场推荐</a>
+        <a class="pill-link" href="../rankings/index.html">排行</a>
+        <a class="pill-link" href="../reviews/index.html">测评</a>
+        <a class="pill-link" href="../wiki/index.html" aria-current="page">知识库</a>
+        <a class="pill-link" href="../tutorials/index.html">教程</a>
+        <a class="pill-link" href="../blog/index.html">博客</a>
+      </nav>
+      <div class="pill-actions">
+        <button type="button" class="pill-contact-btn" id="contact-open-btn" data-prefix="../" aria-haspopup="dialog" aria-expanded="false" aria-controls="contact-modal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-10 6L2 7"></path>
+          </svg>
+          <span>联络我们</span>
+        </button>
+        <a class="pill-icon-btn" href="../search.html" aria-label="站内搜索">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <span>搜索</span>
+        </a>
+        <button type="button" class="pill-icon-btn pill-menu-btn" id="sheet-open-btn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-sheet">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-sheet" id="mobile-sheet" hidden>
+    <div class="mobile-sheet-panel">
+      <nav aria-label="移动端主导航">
+        <ul class="mobile-sheet-grid">
+          <li><a class="mobile-sheet-link" href="../index.html">首页</a></li>
+          <li><a class="mobile-sheet-link" href="../nodes/index.html">节点推荐</a></li>
+          <li><a class="mobile-sheet-link" href="../airports/index.html">机场推荐</a></li>
+          <li><a class="mobile-sheet-link" href="../rankings/index.html">排行</a></li>
+          <li><a class="mobile-sheet-link" href="../reviews/index.html">测评</a></li>
+          <li><a class="mobile-sheet-link" href="../wiki/index.html" aria-current="page">知识库</a></li>
+          <li><a class="mobile-sheet-link" href="../tutorials/index.html">教程</a></li>
+          <li><a class="mobile-sheet-link" href="../blog/index.html">博客</a></li>
+        </ul>
+        <div class="mobile-sheet-foot">
+          <a href="../search.html">站内搜索</a>
+          <a href="../about.html">关于我们</a>
+          <a href="../contact.html">联系我们</a>
+          <a href="../privacy.html">隐私说明</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <main id="main-content">
+    <section class="page-head">
+      <div class="shell-w">
+        <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">首页</a></li>
+        <li><span aria-current="page">知识库</span></li>
+      </ol>
+    </nav>
+        <div class="page-head-grid has-cover">
+          <div>
+            <h1>知识库</h1>
+            <p class="page-head-desc">面向普通读者的 Clash 与机场节点知识库，涵盖节点协议、订阅转换、分流规则、DNS 防泄露以及常见问题排查等基础专题。</p>
+            <div class="page-head-meta">
+              <span>共 4 个词条</span>
+              <span>分 4 个知识模块</span>
+            </div>
+          </div>
+          <div class="page-head-cover">
+            <img src="../images/section-wiki.svg" alt="知识库栏目封面图：模块化概念目录与协议层级示意" width="800" height="450" />
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="block">
+      <div class="shell-w">
+        <div class="filter-bar" aria-label="知识模块快捷跳转">
+          <a class="filter-btn" href="#group-basics" style="text-decoration:none;">基础概念 (1)</a>
+          <a class="filter-btn" href="#group-protocols" style="text-decoration:none;">协议与线路 (1)</a>
+          <a class="filter-btn" href="#group-clients" style="text-decoration:none;">客户端与规则 (1)</a>
+          <a class="filter-btn" href="#group-troubleshooting" style="text-decoration:none;">排错与安全 (1)</a>
+        </div>
+        <section class="wiki-group" id="group-basics">
+          <div class="wiki-group-head"><h2>基础概念</h2><p>弄清机场、节点、订阅、流量倍率与线路类型等核心名词。</p></div>
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-body">
+                <div class="card-meta-top">
+                  <span class="badge badge-section">入门</span>
+                  <span class="badge badge-cat">基础知识</span>
+                </div>
+                <h3 class="card-title"><a href="what-is-airport-and-node.html">什么是机场、节点与订阅链接？零基础概念说明</a></h3>
+                <p class="card-desc">用通俗语言解释机场服务、代理节点、订阅链接、流量倍率与 Clash 客户端之间的配合关系，帮助新手快速建立清晰认知。</p>
+                <div class="card-footer">
+                  <time datetime="2026-12-20">更新于 2026-12-20</time>
+                  <span>2 分钟阅读</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="wiki-group" id="group-protocols">
+          <div class="wiki-group-head"><h2>协议与线路</h2><p>了解 Shadowsocks、Trojan、VLESS、Hysteria2 等常见协议特点。</p></div>
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-body">
+                <div class="card-meta-top">
+                  <span class="badge badge-section">进阶</span>
+                  <span class="badge badge-cat">协议原理</span>
+                </div>
+                <h3 class="card-title"><a href="proxy-protocols-overview.html">Shadowsocks、Trojan、VLESS 与 Hysteria2 协议有什么区别</a></h3>
+                <p class="card-desc">梳理目前机场节点与 Mihomo/Clash 客户端中最常见的四种协议，说明各自的传输特点、兼容范围与适用场景。</p>
+                <div class="card-footer">
+                  <time datetime="2026-12-22">更新于 2026-12-22</time>
+                  <span>2 分钟阅读</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="wiki-group" id="group-clients">
+          <div class="wiki-group-head"><h2>客户端与规则</h2><p>掌握 Clash/Mihomo 内核、规则分流、策略组与 TUN 模式原理。</p></div>
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-body">
+                <div class="card-meta-top">
+                  <span class="badge badge-section">入门</span>
+                  <span class="badge badge-cat">客户端原理</span>
+                </div>
+                <h3 class="card-title"><a href="clash-rules-and-tun-mode.html">Clash 分流规则、策略组与 TUN 模式原理入门</a></h3>
+                <p class="card-desc">解释 Clash 中的规则模式、全局模式、直连模式、策略组作用以及系统代理和 TUN 模式的区别，帮助你正确配置日常分流。</p>
+                <div class="card-footer">
+                  <time datetime="2026-12-23">更新于 2026-12-23</time>
+                  <span>2 分钟阅读</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="wiki-group" id="group-troubleshooting">
+          <div class="wiki-group-head"><h2>排错与安全</h2><p>排查订阅失败、超时断流、DNS 异常及常见隐私安全注意事项。</p></div>
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-body">
+                <div class="card-meta-top">
+                  <span class="badge badge-section">入门</span>
+                  <span class="badge badge-cat">故障排查</span>
+                </div>
+                <h3 class="card-title"><a href="dns-leak-and-connection-troubleshooting.html">节点连不上、延迟正常却打不开网页怎么排查</a></h3>
+                <p class="card-desc">整理 Clash 与机场节点使用中最常见的连接失败、测速超时、订阅更新报错和 DNS 异常问题，提供按顺序执行的 6 步排查清单。</p>
+                <div class="card-footer">
+                  <time datetime="2026-12-25">更新于 2026-12-25</time>
+                  <span>2 分钟阅读</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  
+    <section class="block" aria-label="站内快速导航">
+      <div class="shell-w">
+        <section class="hub-strip" aria-label="站内核心入口推荐">
+              <div class="hub-strip-title">继续浏览 / 核心推荐内链</div>
+              <div class="hub-strip-links">
+                <a href="../rankings/index.html">机场排行（15 家）</a>
+                <a href="../airports/breezenet.html">微风网络 Breezenet</a>
+                <a href="../airports/twilight.html">暮光网络</a>
+                <a href="../airports/flycat.html">飞猫云</a>
+                <a href="../nodes/hk-jp-sg-us-guide.html">地区节点选择</a>
+                <a href="../tutorials/clash-verge-rev-windows-setup.html">Windows 配置教程</a>
+                <a href="../wiki/what-is-airport-and-node.html">零基础概念手册</a>
+                <a href="../blog/how-to-choose-clash-and-nodes.html">选购避坑指南</a>
+              </div>
+            </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell-w">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:#f4f7fc;font-size:1rem;">ClashPro · clashpro.blog</strong>
+          <p style="margin:8px 0 0;max-width:44ch;">围绕机场节点与 clash推荐与节点推荐 主题，整理服务档案、排行对比、测评记录、知识库与多平台配置教程。请遵守所在地法律法规。</p>
+        </div>
+        <div>
+          <h3>内容栏目</h3>
+          <ul>
+            <li><a href="../nodes/index.html">节点推荐</a></li>
+            <li><a href="../airports/index.html">机场推荐</a></li>
+            <li><a href="../rankings/index.html">机场排行</a></li>
+            <li><a href="../reviews/index.html">机场测评</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>学习与站点</h3>
+          <ul>
+            <li><a href="../wiki/index.html">知识库</a></li>
+            <li><a href="../tutorials/index.html">使用教程</a></li>
+            <li><a href="../blog/index.html">博客文章</a></li>
+            <li><a href="../about.html">关于</a> · <a href="../contact.html">联系</a> · <a href="../privacy.html">隐私</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ClashPro (clashpro.blog) · Pure HTML / Native CSS</span>
+        <span><a href="../sitemap.xml">sitemap.xml</a> · <a href="../robots.txt">robots.txt</a> · <a href="../llms.txt">llms.txt</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/main.js" defer></script>
+  
+</body>
+</html>
